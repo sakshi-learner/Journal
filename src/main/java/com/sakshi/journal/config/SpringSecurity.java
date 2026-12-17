@@ -21,7 +21,7 @@ public class SpringSecurity {
     public SecurityFilterChain filterChain(HttpSecurity http, JwtAuthenticationConverter jwtConverter) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers( "/public/**","/heath-check").permitAll()
+                        .requestMatchers( "/public/**","/heath-check","/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/journal/**", "/user/**").authenticated()
                         .anyRequest().authenticated()
                 )
